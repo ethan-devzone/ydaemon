@@ -12,6 +12,8 @@
 			"accumulator"
 		],
 		"strategies": [],
-		"exclude": []
+		"exclude": [
+			"StrategystETHAccumulator_v2"
+		]
 	}
 }
