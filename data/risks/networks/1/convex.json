@@ -13,7 +13,9 @@
 		],
 		"strategies": [],
 		"exclude": [
-			"convextempledao-u"
+			"convextempledao-u",
+			"strategyconvexfactory",
+            "strategyconvexfraxfactory"
 		]
 	}
 }
