@@ -127,7 +127,6 @@ func (y Controller) GetAllVaultsForAllChains(c *gin.Context) {
 			} else if migrable == `ignore` && (newVault.Migration.Available || newVault.Details.HideAlways || newVault.Details.Retired) {
 				continue
 			}
-			// featuringScore =  ((v.tvl.tvl || 0) * (v?.apy?.net_apy || 0))
 			newVault.FeaturingScore = newVault.TVL.TVL * newVault.APY.NetAPY
 			allVaults = append(allVaults, newVault)
 		}
