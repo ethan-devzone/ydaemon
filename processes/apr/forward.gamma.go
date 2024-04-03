@@ -34,7 +34,6 @@ func calculateGammaStrategyAPR(
 	vault models.TVault,
 	strategy models.TStrategy,
 ) TStrategyAPR {
-	logs.Pretty(`calculating gamma strategy apr`)
 	if _, ok := storage.GetCachedGammaMerkl(vault.ChainID); !ok {
 		storage.RefreshGammaCalls(vault.ChainID)
 	}
