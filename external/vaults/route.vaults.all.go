@@ -13,7 +13,6 @@ import (
 
 // GetAllVaults will, for a given chainID, return a list of all vaults
 func (y Controller) GetAllVaults(c *gin.Context) {
-
 	/** 🔵 - Yearn *************************************************************************************
 	** This function takes in a context from the gin framework. The context contains information
 	** about the environment and request. From the context, the function extracts the following
@@ -62,6 +61,12 @@ func (y Controller) GetAllVaults(c *gin.Context) {
 	data := []TExternalVault{}
 	allVaults, _ := storage.ListVaults(chainID)
 	for _, currentVault := range allVaults {
+		/******************************************************************************************
+		** We want to ignore all non Yearn vaults
+		******************************************************************************************/
+		if !currentVault.Metadata.Inclusion.IsYearn {
+			continue
+		}
 		vaultAddress := currentVault.Address
 		if helpers.Contains(env.CHAINS[chainID].BlacklistedVaults, vaultAddress) {
 			continue
