@@ -132,7 +132,7 @@ func IndexStakingPools(chainID uint64) (stakingPoolsFromRegistry map[common.Addr
 		client := ethereum.GetRPC(chainID)
 		stakingRegistry, err := contracts.NewYOptimismStakingRewardRegistry(registry.Address, client)
 		if err != nil {
-			logs.Error(`Failed to connect to the juiced staking registry contract`, err)
+			logs.Error(`Failed to connect to the OP staking registry contract`, err)
 			return
 		}
 
